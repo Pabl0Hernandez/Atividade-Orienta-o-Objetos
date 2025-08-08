@@ -3,6 +3,7 @@ using Atividade_Orientação_Objetos;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -123,13 +124,13 @@ internal class Program
 
         Console.WriteLine("\nExercício 05");
 
-        Funcionario funcionario1 = new Funcionario("Ana", 30, "Professora");
+        Funcionario funcionario1 = new Funcionario("Carla", 30, "Professora");
         funcionario1.Envelhecer(5); // Envelhece 5 anos
 
-        Funcionario funcionario2 = new Funcionario("Bruno", 25, "Engenheiro");
+        Funcionario funcionario2 = new Funcionario("Tatiana", 25, "Engenheiro");
         funcionario2.Envelhecer(3); // Envelhece 3 anos
 
-        Funcionario funcionario3 = new Funcionario("Carla", 28, "Médica");
+        Funcionario funcionario3 = new Funcionario("Lidiane", 28, "Médica");
         funcionario3.Envelhecer(2); // Envelhece 2 anos
 
 
@@ -149,28 +150,67 @@ internal class Program
         Console.WriteLine("\n===========================================================================");
 
         Console.WriteLine("\nExercício 07");
-        ContaGenerica conta1 = new ContaGenerica("Banco do Brasil", "001", "12345-6", 1000);
-        ContaGenerica conta2 = new ContaGenerica("Caixa Econômica", "002", "65432-1", 500);
-        ContaGenerica conta3 = new ContaGenerica("Santander", "003", "78901-2", 1500);
 
-        conta1.Exibir();
-        conta1.Depositar(200);
-        conta1.Sacar(300);
-        Console.WriteLine($"Saldo após saque: {conta1.Saldo:C}");
+        ContaCorrente conta1 = new ContaCorrente("Banco do Brasil", 1234, 56789, 1000.00, 1000);
+        conta1.ExibirSaldo();
+        conta1.Depositar(500.00);
+        conta1.Sacar(200.00);
+        conta1.ExibirSaldo();
 
-        Console.WriteLine("--------------------------------------------------");
+        ContaCorrente conta2 = new ContaCorrente("Caixa Econômica", 4321, 98765, 2000.00, 2000);
+        conta2.ExibirSaldo();
+        conta2.Depositar(1000.00);
+        conta2.Sacar(300.00);
+        conta2.ExibirSaldo();
 
-        conta2.Exibir();
-        conta2.Depositar(100);
-        conta2.Sacar(600);
-        Console.WriteLine($"Saldo após saque: {conta2.Saldo:C}");
+        ContaCorrente conta3 = new ContaCorrente("Santander", 5678, 12345, 1500.00, 750);
+        conta3.ExibirSaldo();
+        conta3.Depositar(700.00);
+        conta3.Sacar(400.00);
+        conta3.ExibirSaldo();
 
-        Console.WriteLine("--------------------------------------------------");
+        Console.WriteLine("\n===========================================================================");
 
-        conta3.Exibir();
-        conta3.Depositar(300);
-        conta3.Sacar(1000);
-        Console.WriteLine($"Saldo após saque: {conta3.Saldo:C}");
+        Console.WriteLine("\nExercício 08");
 
+        ContaGenerica2 contaGenerica1 = new ContaGenerica2("Banco do Brasil", 1234, 56789, 1000.00);
+        contaGenerica1.ExibirSaldo();
+        contaGenerica1.Depositar(500.00);
+        contaGenerica1.Sacar(200.00);
+
+        Console.WriteLine("\n===========================================================================");
+
+        Console.WriteLine("\nExercício 09");
+
+        Personagem personagem1 = new Personagem("Pabloo", "Mago", 10, 25, 85, 100, 100);
+        Personagem personagem2 = new Personagem("Pablo", "Guerreiro", 12, 90, 75, 70, 80);
+        Personagem personagem3 = new Personagem("Pablao", "Cavaleiro", 11, 100, 68, 35, 90);
+
+        personagem1.ExibirStatus();
+        personagem2.ExibirStatus();
+        personagem3.ExibirStatus();
+
+        Console.WriteLine("\n===========================================================================");
+        Console.WriteLine("\nExercício 10");
+
+
+        Animal10 galinha10 = new Galinha10("Galinha", "Clara");
+        Animal10 porco10 = new Porco10("Porco", "Porky");
+        Animal10 gato10 = new Gato10("Cachorro", "Rex");
+        galinha10.EmitirSom();
+        porco10.EmitirSom();
+        gato10.EmitirSom();
+
+
+        Console.WriteLine("\n===========================================================================");
+        Console.WriteLine("\nExercício 11");
+
+
+        Forma forma1 = new Retangulo(5, 3);
+        Forma forma2 = new Circulo(4);
+
+        // Aplicando polimorfismo
+        Console.WriteLine($"Área do Retângulo: {forma1.CalcularArea()}");
+        Console.WriteLine($"Área do Círculo: {forma2.CalcularArea():F2}");
     }
 }
